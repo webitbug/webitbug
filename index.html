@@ -468,6 +468,7 @@ textarea { min-height: 128px; resize: vertical; }
 .status:empty { display: none; }
 .status.ok { background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
 .status.bad { background: #fef2f2; color: var(--err); border: 1px solid #fecaca; }
+.status a { color: inherit; }
 
 .toast {
   position: fixed; bottom: 24px; left: 50%;
@@ -842,7 +843,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
    <p class="err" id="consent-err" aria-live="polite"></p>
    <div class="status" id="form-status" role="status" aria-live="polite"></div>
    <button type="submit" class="btn btn-primary">Wyślij i odbierz bezpłatny projekt</button>
-   <p class="hint">Po kliknięciu wiadomość zostanie wysłana bezpośrednio na adres webitbug@gmail.com.</p>
+   <p class="hint">Po kliknięciu wiadomość zostanie wysłana bezpośrednio na adres <strong>webitbug@gmail.com</strong>.</p>
   </form>
  </div>
 </section>
@@ -859,6 +860,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <script>
 (function(){
  var EMAIL = "webitbug@gmail.com";
+ var WEB3FORMS_ACCESS_KEY = "a5c9eed1-0a07-473e-8515-e705f5a8b322";
+ var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
  document.getElementById("year").textContent = new Date().getFullYear();
 
  /* Scroll Progress Bar */
@@ -1049,61 +1052,77 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
    f[bad[0]].focus();
    return;
   }
-  var subject = "Bezpłatny projekt — " + (f.company.value.trim() || f.name.value.trim());
 
-var submitButton = form.querySelector('button[type="submit"]');
-var originalButtonText = submitButton.textContent;
+  var nameVal = f.name.value.trim();
+  var emailVal = f.email.value.trim();
+  var companyVal = f.company.value.trim();
+  var msgVal = f.msg.value.trim();
+  var subject = "Bezpłatny projekt — " + (companyVal || nameVal);
 
-var formData = new FormData(form);
-formData.append("_subject", subject);
-formData.append("_template", "table");
+  var submitButton = form.querySelector('button[type="submit"]');
+  var originalButtonText = submitButton.textContent;
 
-submitButton.disabled = true;
-submitButton.textContent = "Wysyłanie...";
+  var payload = {
+   access_key: WEB3FORMS_ACCESS_KEY,
+   subject: subject,
+   from_name: "IT BUG — Formularz WWW",
+   name: nameVal,
+   email: emailVal,
+   company: companyVal || "—",
+   message: msgVal
+  };
 
-status.className = "status";
-status.textContent = "Wysyłam wiadomość...";
+  submitButton.disabled = true;
+  submitButton.textContent = "Wysyłanie...";
 
-fetch("https://formsubmit.co/ajax/" + EMAIL, {
-    method: "POST",
-    body: formData,
-    headers: {
-        "Accept": "application/json"
+  status.className = "status";
+  status.textContent = "Wysyłam wiadomość...";
+
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function() { controller.abort(); }, 10000);
+
+  fetch(WEB3FORMS_ENDPOINT, {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+   },
+   body: JSON.stringify(payload),
+   signal: controller.signal
+  })
+  .then(function(response) {
+   clearTimeout(timeoutId);
+   return response.json().then(function(data) {
+    if (!response.ok || !data.success) {
+     throw new Error((data && data.message) || ("HTTP " + response.status));
     }
-})
-.then(function(response) {
-    if (!response.ok) {
-        throw new Error("Błąd połączenia z usługą formularza.");
-    }
-    return response.json();
-})
-.then(function(data) {
-    if (data.success === "true" || data.success === true) {
-        status.className = "status ok";
-        status.textContent = "Dziękuję! Wiadomość została wysłana. Wkrótce się z Tobą skontaktuję.";
+    return data;
+   });
+  })
+  .then(function() {
+   status.className = "status ok";
+   status.textContent = "Dziękuję! Wiadomość została wysłana. Wkrótce się z Tobą skontaktuję.";
 
-        form.reset();
-        updateCount();
+   form.reset();
+   updateCount();
 
-        Object.keys(rules).forEach(function(k) {
-            document.getElementById(k + "-err").textContent = "";
-            f[k].setAttribute("aria-invalid", "false");
-        });
-    } else {
-        throw new Error(data.message || "Nie udało się wysłać wiadomości.");
-    }
-})
-.catch(function(error) {
-    console.error("FormSubmit:", error);
+   Object.keys(rules).forEach(function(k) {
+    document.getElementById(k + "-err").textContent = "";
+    f[k].setAttribute("aria-invalid", "false");
+   });
+  })
+  .catch(function(error) {
+   clearTimeout(timeoutId);
+   console.error("Web3Forms:", error);
 
-    status.className = "status bad";
-    status.textContent = "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz bezpośrednio na " + EMAIL + ".";
-})
-.finally(function() {
-    submitButton.disabled = false;
-    submitButton.textContent = originalButtonText;
-});
-});
+   status.className = "status bad";
+   status.textContent = "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz bezpośrednio na " + EMAIL + ".";
+  })
+  .finally(function() {
+   submitButton.disabled = false;
+   submitButton.textContent = originalButtonText;
+  });
+ });
 })();
 </script>
 </body>
