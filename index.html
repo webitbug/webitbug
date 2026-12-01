@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IT BUG — strony WWW, które po prostu działają</title>
 <meta name="description" content="IT BUG: tworzenie stron WWW, naprawy, podstawowe SEO i skrupulatne testowanie. Bezpłatny projekt wstępny.">
-<meta property="og:title" content="IT BUG — strony WWW, które po prostu działają">
-<meta property="og:description" content="Budowa stron WWW, naprawy, podstawowe SEO i skrupulatne testowanie. Zamów bezpłatny projekt wstępny.">
-<meta property="og:type" content="website">
 <style>
 :root {
   --navy: #0b2a4a;
@@ -125,13 +122,12 @@ header {
   text-decoration: none; border: 2px solid transparent; cursor: pointer;
   font-family: inherit; transition: all .22s ease;
 }
-.btn:hover:not(:disabled) { transform: translateY(-2px); }
-.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.btn:hover { transform: translateY(-2px); }
 .btn-primary {
   background: var(--blue); color: #fff;
   box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
 }
-.btn-primary:hover:not(:disabled) { background: var(--blue-hover); box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.65); }
+.btn-primary:hover { background: var(--blue-hover); box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.65); }
 .btn-navy { background: var(--navy); color: #fff; }
 .btn-navy:hover { background: var(--navy-2); }
 .btn-ghost { background: transparent; color: var(--navy); border-color: var(--line); }
@@ -181,9 +177,7 @@ h3 { font-size: 1.15rem; letter-spacing: -.01em; }
 .hero .eyebrow { color: var(--sky); }
 .hero h1 span {
   background: linear-gradient(90deg, #ffffff, #93c5fd);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .hero .lead { color: #cbd5e1; margin-top: 20px; }
 .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
@@ -445,6 +439,11 @@ form {
   padding-bottom: 12px; border-bottom: 1px solid var(--line);
 }
 .form-top-bar strong { font-size: 1.08rem; color: var(--navy); }
+.form-qa-tag {
+  font-family: ui-monospace, Menlo, monospace; font-size: .73rem;
+  color: var(--ok); background: var(--ok-bg); padding: 3px 9px; border-radius: 99px;
+  border: 1px solid #a7f3d0; font-weight: 600;
+}
 .field { display: grid; gap: 6px; }
 label { font-weight: 700; font-size: .9rem; }
 label .opt { color: var(--muted); font-weight: 400; }
@@ -558,11 +557,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
    </div>
    <div class="hero-meta">
     <span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
       Projekt wstępny za 0 zł
     </span>
     <span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
       Rozliczenie po akceptacji
     </span>
    </div>
@@ -573,8 +572,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="qa-widget-top">
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="qa-tabs" role="tablist" aria-label="Tryb podglądu testów">
-        <button type="button" role="tab" aria-selected="true" class="qa-tab active" data-view="desktop">Desktop</button>
-        <button type="button" role="tab" aria-selected="false" class="qa-tab" data-view="mobile">Mobile</button>
+        <button type="button" class="qa-tab active" data-view="desktop">Desktop</button>
+        <button type="button" class="qa-tab" data-view="mobile">Mobile</button>
       </div>
     </div>
     <div class="qa-widget-body">
@@ -588,28 +587,28 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <ul class="qa-list" id="qa-list">
         <li class="qa-item">
           <span class="qa-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             Przyciski CTA i formularze
           </span>
           <span class="qa-item-status">OK</span>
         </li>
         <li class="qa-item">
           <span class="qa-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             Responsywność RWD
           </span>
           <span class="qa-item-status">OK</span>
         </li>
         <li class="qa-item">
           <span class="qa-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             Intuicyjna nawigacja i menu
           </span>
           <span class="qa-item-status">OK</span>
         </li>
         <li class="qa-item">
           <span class="qa-item-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             Szybkie odnajdywanie oferty
           </span>
           <span class="qa-item-status">OK</span>
@@ -627,10 +626,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <!-- STATS -->
 <div class="stats" aria-label="Co testuję na każdej stronie">
  <div class="wrap"><div class="grid">
-  <div class="stat"><span class="pass" aria-hidden="true">✓</span><b>Przyciski i formularze</b><small>działają bez błędów</small></div>
-  <div class="stat"><span class="pass" aria-hidden="true">✓</span><b>Telefon · tablet · PC</b><small>pełna responsywność</small></div>
-  <div class="stat"><span class="pass" aria-hidden="true">✓</span><b>Nawigacja</b><small>intuicyjna i wygodna</small></div>
-  <div class="stat"><span class="pass" aria-hidden="true">✓</span><b>Kluczowe informacje</b><small>łatwe do znalezienia</small></div>
+  <div class="stat"><span class="pass">✓</span><b>Przyciski i formularze</b><small>działają bez błędów</small></div>
+  <div class="stat"><span class="pass">✓</span><b>Telefon · tablet · PC</b><small>pełna responsywność</small></div>
+  <div class="stat"><span class="pass">✓</span><b>Nawigacja</b><small>intuicyjna i wygodna</small></div>
+  <div class="stat"><span class="pass">✓</span><b>Kluczowe informacje</b><small>łatwe do znalezienia</small></div>
  </div></div>
 </div>
 
@@ -809,17 +808,16 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <button type="button" class="btn btn-ghost btn-sm" id="copy">Kopiuj adres</button>
    </div>
    <p class="area">
-     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
      Działam zdalnie na terenie całej Polski.
    </p>
   </div>
 
   <form id="form" class="reveal" novalidate aria-describedby="form-status">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
    <div class="form-top-bar">
      <strong>Zamów bezpłatny projekt</strong>
    </div>
-   <!-- Ukryte pole antyspamowe (honeypot) -->
-   <input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
    <div class="field">
     <label for="name">Imię i nazwisko</label>
     <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-err" placeholder="np. Jan Kowalski">
@@ -843,8 +841,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
    <label class="check-row"><input type="checkbox" id="consent" required aria-describedby="consent-err"> Wyrażam zgodę na kontakt w sprawie mojego zapytania.</label>
    <p class="err" id="consent-err" aria-live="polite"></p>
    <div class="status" id="form-status" role="status" aria-live="polite"></div>
-   <button type="submit" class="btn btn-primary" id="submit-btn">Wyślij i odbierz bezpłatny projekt</button>
-   <p class="hint">Wiadomość zostanie wysłana bezpośrednio ze strony na adres webitbug@gmail.com.</p>
+   <button type="submit" class="btn btn-primary">Wyślij i odbierz bezpłatny projekt</button>
+   <p class="hint">Po kliknięciu wiadomość zostanie wysłana bezpośrednio na adres webitbug@gmail.com.</p>
   </form>
  </div>
 </section>
@@ -861,16 +859,13 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <script>
 (function(){
  var EMAIL = "webitbug@gmail.com";
- var ACCESS_KEY = "afbde6b5-ff51-49fd-b007-fff74ab3841c";
-
  document.getElementById("year").textContent = new Date().getFullYear();
 
  /* Scroll Progress Bar */
  var progressEl = document.getElementById("scroll-progress");
  window.addEventListener("scroll", function() {
   var h = document.documentElement;
-  var scrollable = h.scrollHeight - h.clientHeight;
-  var scrolled = scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0;
+  var scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
   if (progressEl) progressEl.style.width = Math.min(100, Math.max(0, scrolled)) + "%";
  }, { passive: true });
 
@@ -894,7 +889,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
  var qaBadge = document.getElementById("qa-badge");
  var qaItems = document.querySelectorAll(".qa-item-status");
  var qaRerun = document.getElementById("qa-rerun");
- var qaTimers = [];
 
  var viewData = {
   desktop: {
@@ -908,14 +902,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
  };
 
  function runQaAnimation() {
-  qaTimers.forEach(function(id) { clearTimeout(id); });
-  qaTimers = [];
   qaBadge.textContent = "TESTOWANIE...";
   qaBadge.style.color = "#38bdf8";
   qaItems.forEach(function(el, idx) {
    el.textContent = "...";
    el.style.color = "#94a3b8";
-   var timerId = setTimeout(function() {
+   setTimeout(function() {
     el.textContent = "OK";
     el.style.color = "#34d399";
     if (idx === qaItems.length - 1) {
@@ -923,18 +915,13 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
      qaBadge.style.color = "#34d399";
     }
    }, 160 * (idx + 1));
-   qaTimers.push(timerId);
   });
  }
 
  qaTabs.forEach(function(tab) {
   tab.addEventListener("click", function() {
-   qaTabs.forEach(function(t) {
-    t.classList.remove("active");
-    t.setAttribute("aria-selected", "false");
-   });
+   qaTabs.forEach(function(t) { t.classList.remove("active"); });
    tab.classList.add("active");
-   tab.setAttribute("aria-selected", "true");
    var mode = tab.dataset.view;
    if (viewData[mode]) {
     qaTitle.textContent = viewData[mode].title;
@@ -987,9 +974,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   }
  });
 
- /* Form & Validation + Direct API Submission */
+ /* Form & Validation */
  var form = document.getElementById("form");
- var submitBtn = document.getElementById("submit-btn");
  var f = {
   name: form.name,
   email: form.email,
@@ -1056,7 +1042,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   e.preventDefault();
   status.className = "status";
   status.textContent = "";
-
   var bad = Object.keys(rules).filter(function(k) { return !check(k); });
   if (bad.length) {
    status.classList.add("bad");
@@ -1064,64 +1049,60 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
    f[bad[0]].focus();
    return;
   }
+  var subject = "Bezpłatny projekt — " + (f.company.value.trim() || f.name.value.trim());
 
-  if (ACCESS_KEY === "TUTAJ_WKLEJ_SWOJ_KLUCZ_WEB3FORMS") {
-   status.classList.add("bad");
-   status.textContent = "Formularz wymaga jeszcze wklejenia klucza Web3Forms w kodzie strony. Na ten moment napisz na " + EMAIL + ".";
-   return;
-  }
+var submitButton = form.querySelector('button[type="submit"]');
+var originalButtonText = submitButton.textContent;
 
-  var originalBtnText = submitBtn.textContent;
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Wysyłanie wiadomości...";
+var formData = new FormData(form);
+formData.append("_subject", subject);
+formData.append("_template", "table");
 
-  var payload = {
-   access_key: ACCESS_KEY,
-   subject: "Bezpłatny projekt IT BUG — " + (f.company.value.trim() || f.name.value.trim()),
-   from_name: "Formularz IT BUG",
-   replyto: f.email.value.trim(),
-   "Imię i nazwisko": f.name.value.trim(),
-   "E-mail kontaktowy": f.email.value.trim(),
-   "Firma": f.company.value.trim() || "Nie podano",
-   "Wiadomość": f.msg.value.trim(),
-   botcheck: document.getElementById("botcheck").checked
-  };
+submitButton.disabled = true;
+submitButton.textContent = "Wysyłanie...";
 
-  fetch("https://api.web3forms.com/submit", {
-   method: "POST",
-   headers: {
-    "Content-Type": "application/json",
-    "Accept": "application/json"
-   },
-   body: JSON.stringify(payload)
-  })
-  .then(function(response) {
-   return response.json().then(function(data) {
-    return { ok: response.ok, data: data };
-   });
-  })
-  .then(function(res) {
-   if (res.ok && res.data.success) {
-    status.classList.add("ok");
-    status.textContent = "Dziękuję! Twoje zapytanie zostało wysłane bezpośrednio do IT BUG. Odpowiem najszybciej jak to możliwe.";
-    form.reset();
-    updateCount();
-    Object.keys(rules).forEach(function(k) {
-     f[k].setAttribute("aria-invalid", "false");
-    });
-   } else {
-    throw new Error(res.data.message || "Błąd wysyłania");
-   }
-  })
-  .catch(function() {
-   status.classList.add("bad");
-   status.textContent = "Nie udało się wysłać formularza z powodu błędu połączenia. Napisz bezpośrednio na " + EMAIL + ".";
-  })
-  .finally(function() {
-   submitBtn.disabled = false;
-   submitBtn.textContent = originalBtnText;
-  });
- });
+status.className = "status";
+status.textContent = "Wysyłam wiadomość...";
+
+fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    method: "POST",
+    body: formData,
+    headers: {
+        "Accept": "application/json"
+    }
+})
+.then(function(response) {
+    if (!response.ok) {
+        throw new Error("Błąd połączenia z usługą formularza.");
+    }
+    return response.json();
+})
+.then(function(data) {
+    if (data.success === "true" || data.success === true) {
+        status.className = "status ok";
+        status.textContent = "Dziękuję! Wiadomość została wysłana. Wkrótce się z Tobą skontaktuję.";
+
+        form.reset();
+        updateCount();
+
+        Object.keys(rules).forEach(function(k) {
+            document.getElementById(k + "-err").textContent = "";
+            f[k].setAttribute("aria-invalid", "false");
+        });
+    } else {
+        throw new Error(data.message || "Nie udało się wysłać wiadomości.");
+    }
+})
+.catch(function(error) {
+    console.error("FormSubmit:", error);
+
+    status.className = "status bad";
+    status.textContent = "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz bezpośrednio na " + EMAIL + ".";
+})
+.finally(function() {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+});
 })();
 </script>
 </body>
