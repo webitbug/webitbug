@@ -977,11 +977,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
  /* Form & Validation */
  var form = document.getElementById("form");
  var f = {
-  name: form.name,
-  email: form.email,
-  company: form.company,
-  msg: form.msg,
-  consent: document.getElementById("consent")
+ name: form.elements.namedItem("name"),
+ email: form.elements.namedItem("email"),
+ company: form.elements.namedItem("company"),
+ msg: form.elements.namedItem("msg"),
+ consent: document.getElementById("consent")
  };
 
  document.querySelectorAll("[data-plan]").forEach(function(a) {
@@ -1102,6 +1102,7 @@ fetch("https://formsubmit.co/ajax/" + EMAIL, {
 .finally(function() {
     submitButton.disabled = false;
     submitButton.textContent = originalButtonText;
+});
 });
 })();
 </script>
